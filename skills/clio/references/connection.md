@@ -1,0 +1,31 @@
+# Clio connection
+
+This plugin connects to Clio's hosted MCP server at `https://mcp.api.clio.com/mcp`. It does not run a local server and stores no credentials.
+
+## Sign-in
+
+The server uses OAuth. The host opens a browser sign-in to Clio the first time the `clio` server connects, and renews it when the session expires. No token is stored in this plugin. Do not copy credentials into plugin files, ask for cookies or bearer tokens in chat, or try to bypass authentication.
+
+## Connection diagnosis
+
+- Missing tools: confirm the plugin is installed and enabled, then start a new conversation. Reinstalling refreshes the plugin's skills, not the server.
+- Not signed in: a server that has never completed sign-in shows an authentication prompt or a 401 on the first call. Ask the user to complete the host's sign-in for the `clio` server. Do not try to supply a token yourself.
+- Tool surface narrower than the skills describe: the server exposes what the user's Clio account can use. If turn-running, interruption or document tools are absent, report that instead of substituting another service.
+- Connection check: `list_collections` is a read-only check. A successful list verifies the connection and sign-in, not research, uploads or exports.
+- 401/403: report the returned authentication or account requirement. An expired session must be renewed through the host's sign-in. Do not retry indefinitely, and do not treat a denied or empty list as success.
+- `start_research` refused with a 4xx that names the workflow: the user's account does not have that workflow or Clio's research agent. `list_workflows` shows what it does have. Retrying will not help.
+- Upload or file-status 403: the user's account does not have document upload through this connection. Report that; do not retry or send the document elsewhere.
+
+## Long turns and cards
+
+`start_research` and `continue_conversation` usually return `still_running` as soon as the turn has started; follow the `still_running` row in the main skill. `watch_conversation`, `respond_to_interruption` and `submit_tasks` drive a turn for a few minutes per call, then return `still_running` with `guidance` to resume with `watch_conversation`. When `background` is true, the turn is waiting on research it queued, such as a memo, which can take much longer: stop watching and follow `guidance` instead. For a 50-state survey, `progress` says how many states are done. A normal stream reconnect is not failed research.
+
+If the tool recommends polling, use `get_conversation_messages` with backoff from about 5 to 30 seconds. Keep the conversation ID rather than restarting or resubmitting a turn. A 409 on continuation means wait for the existing turn.
+
+Some hosts render Clio's cards inline and some do not. Every task works without them: attaching a document needs no card, approvals and clarifications are handled in chat (see [interruptions.md](interruptions.md)), and the drafting skill's document tools return the content directly. If cards do not render, do not claim the server lacks those tools.
+
+## Upload limits
+
+`attach_document` carries the bytes inside the tool call, so the host's own argument limit is the ceiling. For a larger file, the user uploads it in Clio and gives you the file ID; verify it with `get_file_status`. Do not invent a local-path upload tool.
+
+Pending upload, failed processing and missing account access are different outcomes; report which one happened.
