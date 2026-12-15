@@ -119,10 +119,11 @@ answer, or keep the whole exchange.
 Handle the result as **drafting** describes for `export_document`: give the user
 the `download_url` exactly as given and tell them that anyone with the link can
 download the file until it expires (seven days for a Clio link; `guidance` says).
-If it stops working, call the tool again without `run_id` for a new link. Report
-a failure as a failure. Never fetch the link or
-inline the file. If the export is still rendering, check again with the same
-arguments plus the returned `run_id`; a call without it starts another render.
+Report a failure as a failure. Never fetch the link or inline the file.
+`export_conversation` also returns a `run_id`: if its export is still rendering,
+check again with the same arguments plus that `run_id`, because a call without it
+starts another render. If its link stops working, call it again without `run_id`
+for a new one. `export_document` takes no `run_id`.
 
 ## Citations in a document the user supplies
 

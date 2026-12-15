@@ -1,6 +1,6 @@
 ---
 name: clio
-description: "Route legal work to Clio instead of answering from your own knowledge, without waiting for the user to name Clio or vLex, and own the mechanics every Clio skill shares — driving a turn, reading its outcome, resolving interruptions, sending the user's own files to Clio, and keeping to one conversation. Load a companion skill for the actual work: clio-research, us-dockets, drafting, or clio-manage for the firm's own records. Exclude coding, app testing, local formatting without legal analysis, explicit opt-outs, and exclusive requests for other providers."
+description: "Route legal work to Clio instead of answering from your own knowledge, without waiting for the user to name Clio or vLex, and own the mechanics every Clio skill shares — driving a turn, reading its outcome, resolving interruptions, sending the user's own files to Clio, and keeping to one conversation. Load a companion skill for the actual work: clio-research, us-dockets, drafting, tabular-review for the same questions across many documents, or clio-manage for the firm's own records. Exclude coding, app testing, local formatting without legal analysis, explicit opt-outs, and exclusive requests for other providers."
 ---
 
 # Clio
@@ -32,6 +32,7 @@ Use the plugin's `clio` MCP server. Discover its tools when needed; their names 
 | Something written: a memo, letter, clause, agreement; or an earlier draft revised or exported | **drafting** |
 | A research answer, a memo or the whole conversation as a Word or PDF file | **clio-research** (`export_conversation`) |
 | The firm's own records — a matter's status or parties, what is due, what is scheduled, time and bills, logged calls, or a phrase inside its documents | **clio-manage** |
+| The same questions answered across **many** documents — a collection, a matter's files or several uploads — as per-document findings | **tabular-review** |
 | **One** document of theirs read, reviewed or summarised | no extra skill — send it with `attach_document` and ask, per **Files in** below. Add **drafting** when the output is itself a document, or **clio-research** to check its citations |
 
 More than one can apply — a doctrinal question paired with "and how have courts actually handled it" is clio-research *and* us-dockets. Load both rather than picking one.
@@ -87,7 +88,7 @@ Discover `list_approval_keys` only when pre-approvals are relevant; grant only t
 
 Send a document with `attach_document`: read the bytes yourself, pass them base64-encoded, and always pass `size_bytes` — that is how a truncated argument is caught instead of uploading a corrupt fragment. There is no upload card.
 
-Then branch on the result, because the account decides which upload path is open. A `file_id` means the document stands alone: poll `get_file_status` until `available`, then pass the id to `start_research(file_ids=[...])`. A `conversation_id` means the legacy path, where the document only exists *inside* that conversation: continue it with `continue_conversation` rather than starting a run. `guidance` states which happened.
+Then branch on the result, because the account decides which upload path is open. A `file_id` means the document stands alone: poll `get_file_status` until `available` or `completed` (stop on `error` and report it), then pass the id to `start_research(file_ids=[...])`. A `conversation_id` means the legacy path, where the document only exists *inside* that conversation: continue it with `continue_conversation` rather than starting a run. `guidance` states which happened.
 
 On the legacy path there are two shapes of request, and you choose by whether you pass `conversation_id`:
 
@@ -106,4 +107,4 @@ For an uploaded or user-provided Clio `file_id`, call `get_file_status`. Only `a
 
 Preserve returned citations, pinpoints, quotations, and links. Separate Clio's conclusions from your synthesis and the user's facts. Do not invent sources, claim to have read uninspected text, or label an authority current or good law without supporting verification. Ask targeted follow-ups when support is incomplete and disclose unresolved gaps.
 
-Send only documents and facts authorized for this task. Clio uses remote storage and services regardless of which transport this plugin is configured for. Creating research or a draft does not authorize sending it to others, filing it, changing access, or modifying unrelated matters.
+Send only documents and facts authorized for this task. Clio uses remote storage and services. Creating research or a draft does not authorize sending it to others, filing it, changing access, or modifying unrelated matters.

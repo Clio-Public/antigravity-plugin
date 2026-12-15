@@ -8,7 +8,7 @@ description: "Work with the firm's own records in Clio Manage — a matter's sta
 Clio reaches into the firm's live Clio Manage records: it can read them, and it
 can create, update and delete them.
 
-There is no Clio tool on this server. It is the same `start_research` /
+There is no separate Clio Manage tool on this server. It is the same `start_research` /
 `continue_conversation` conversation as everything else; what selects Clio work is
 that the question is about **the firm's own records** rather than about the law.
 Carry the user's own specifics — the matter, the client, the dates — into it.
@@ -68,9 +68,9 @@ or stage.
 
 ## When the tools are not there
 
-Clio Manage tools appear only for a session opened with **Clio Work credentials**,
-on a firm licensed for Manage, with the integration enabled. The token decides it,
-not the person: the same user arriving with a vLex token has no Clio tools at all.
+Clio's access to the firm's records depends on the account: the firm must use
+Clio Manage, and the user must sign in with their Clio account. A user signed in
+without Manage access gets no firm records at all.
 
 Without them Clio answers from legal research instead, which reads like a thin
 answer rather than a missing connection. If the reply covers doctrine when firm

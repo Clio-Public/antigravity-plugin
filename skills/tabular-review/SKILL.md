@@ -8,8 +8,8 @@ description: Answer the same questions across many documents at once — a vLex 
 Rows are documents, columns are questions, and every cell is answered against its
 own document. It is a questionnaire run over a corpus, not one long answer about it.
 
-There is no table tool on this server. The nine table tools live inside Clio and
-it calls them itself; what selects them is how the `question` reads. So everything
+There is no table tool on this server. Clio builds and edits tables itself; what
+selects that is how the `question` reads. So everything
 below is about what you *say*, not what you call — and the mechanics of the turn
 itself belong to **clio**.
 
@@ -97,7 +97,8 @@ table with its cells excerpted so it stays scannable.
 
 **Do not answer off a table that is still filling.** `empty_cells` counts the cells
 with no answer yet across every row. While it is falling, the review is still
-running: wait and read again. Stop when two reads agree — whatever is blank then is a
+running: wait and read again, with backoff from about 5 to 30 seconds, and after
+five reads ask the user whether to keep waiting. Stop when two reads agree — whatever is blank then is a
 question those documents do not answer, which is a finding and not a gap — or when
 the user asks to see it as it stands. Say which of the two you are showing.
 

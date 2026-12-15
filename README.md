@@ -8,7 +8,7 @@ Bring Clio's legal intelligence into Antigravity. Research the law, search US co
 - **Search US dockets:** find real federal and state cases that match a fact pattern, read filings, and look at a judge's or party's record.
 - **Draft documents:** have Clio write memos, letters, clauses and agreements, revise them, and export them as Word or PDF.
 - **Review many documents at once:** ask the same questions across a set of documents and get the answers as a review table.
-- **Work with your firm's records:** read and update matters, tasks, calendar entries, time entries and bills in Clio Manage.
+- **Work with your firm's records:** if your firm uses Clio Manage, read and update matters, tasks, calendar entries, time entries and bills.
 
 You don't have to name Clio. Ask a legal question and the agent uses Clio to answer it.
 
@@ -47,7 +47,3 @@ This repository contains no application code and no credentials.
 - Help: [help.clio.com](https://help.clio.com)
 - Privacy policy: [clio.com/privacy](https://www.clio.com/privacy/)
 - Terms of service: [vlex.com/terms](https://vlex.com/terms)
-
-## License
-
-See [LICENSE](LICENSE).
