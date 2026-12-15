@@ -41,8 +41,10 @@ A completed turn's `answer` may summarise the draft; the draft itself is in
   the returned `content`. **Pin the returned `version` while paging** so a later
   edit does not mix two drafts into one read.
 - Do not claim a complete review after reading only part of a document.
-- `show_documents` displays what was produced, as a card. The authorities the
-  draft rests on have their own card: `show_cited_authorities`.
+- `show_documents` displays what was produced, as a card, where the host renders
+  cards. The authorities the draft rests on have their own card:
+  `show_cited_authorities`. A card is not a substitute for your reply: when the
+  host does not render cards, give the content or the export link in the reply.
 
 The `citations` a document read returns are the authorities used **across the
 conversation**, not the ones in that document or that passage. Do not attach the

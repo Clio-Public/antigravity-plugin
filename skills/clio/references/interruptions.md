@@ -2,7 +2,7 @@
 
 Read this when `TurnResult.state` is `needs_user`. Use the returned conversation ID, interruption kind, and fields; do not infer that all interruptions require the Clio web UI.
 
-Only `task_submission` has a card. Approvals and clarifications are resolved in chat, which means **you** put the request to the user and carry back their answer.
+None of these has a card. Approvals, clarifications and task selections are all resolved in chat, which means **you** put the request to the user and carry back their answer.
 
 ## Tool approval
 
