@@ -45,6 +45,11 @@ here are the 10 most relevant" is honest; presenting 10 as the whole answer is n
 `body_text` means no format yielded text — report that rather than inferring the
 content from the title or headnotes.
 
+A long decision or statute comes in parts. `body_total_chars` is the full length.
+When `body_has_more` is true, read the next part with `body_offset` set to the
+current `body_offset` plus the length of `body_text`. Read only as far as the
+question needs, and do not say a passage is absent from a part you have not read.
+
 Treat `snippet` and `summary` from a search as extracts, never as the document's
 holding. And a hit is not authority: nothing in a search result says a case is
 still good law.
@@ -80,7 +85,9 @@ and `submit_tasks` refuse it.
    Clio splits a composite question into parts. Put them to the user and ask
    which to run. Clio may instead refuse a question that is not legal research;
    then tell the user why.
-3. Call `run_state_survey` with the indices they chose. It returns within
+3. Call `run_state_survey` with the survey's `conversation_id` and the indices
+   they chose as `selected`. Keep the `conversation_id`: you need it to check
+   progress later. It returns within
    seconds, with `background` true, once the per-state research is queued.
 4. Tell the user it takes tens of minutes and that you will not be told when it
    ends. Where the host renders cards, the survey card shows each state as it
@@ -93,11 +100,11 @@ and `submit_tasks` refuse it.
 Comparing two or three named jurisdictions is ordinary research for the agent,
 not a survey.
 
-When the work is done, `show_cited_authorities` is the card for what it relied on.
-Call it once per conversation rather than per turn — it covers every turn.
+When the user asks which cases or statutes an answer rests on, call
+`show_cited_authorities`. It returns the list as text, not a card, and one call
+covers every turn of the conversation. Do not call it unless the user asks.
 
-Every authority you relied on also belongs in your reply, carrying its vLex link,
-because a host can fold a card inside a collapsed step where nobody reads it. When
+Every authority you relied on belongs in your reply, carrying its vLex link. When
 the user asked for a list, `formatted` is that list already built. In a reasoned
 answer, cite each authority where the reasoning uses it instead — a ten-row dump
 pasted under a doctrinal answer reads worse than the answer alone.
