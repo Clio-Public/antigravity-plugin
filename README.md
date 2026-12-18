@@ -20,6 +20,7 @@ You don't have to name Clio. Ask a legal question and the agent uses Clio to ans
 
 1. In Antigravity, open the Marketplace and install **Clio** from the Legal shelf.
 2. The first time the agent uses Clio, Antigravity opens a browser window. Sign in to Clio and approve access.
+3. The first time, if Clio asks you to, sign in to Clio on the web once.
 
 Antigravity keeps your session. Clio does not store a password or token in this plugin.
 

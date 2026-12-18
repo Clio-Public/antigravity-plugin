@@ -18,7 +18,7 @@ Put the returned `questions` to the user, preserving their options, and relay th
 
 ## Files required
 
-For `files_required`, Clio needs documents before it can go on. Tell the user what `description` asks for, and wait for the files. Send each one with `attach_document` (see **Files in** in the main skill), then call `continue_conversation` with their `file_ids` and the user's message. This kind has no `interruption_id`; do not route it through `respond_to_interruption`.
+For `files_required`, Clio needs documents before it can go on. Tell the user what `description` asks for, and wait for the files. Send each one with `attach_document` (see **Files in** in the main skill), then call `continue_conversation` with their `file_ids` and the user's message. If `attach_document` returns only a `conversation_id` (the legacy path), attach each file with the current conversation's `conversation_id` instead, then call `continue_conversation` with the user's message and no `file_ids`. This kind has no `interruption_id`; do not route it through `respond_to_interruption`.
 
 ## Task selection
 

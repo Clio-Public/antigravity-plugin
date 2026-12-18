@@ -32,10 +32,17 @@ Not this when:
 Rows come from **the corpus connected to the conversation**, so connect it on the
 call that starts the work:
 
-- a matter → its id from `find_matters`, passed as `collection_id` on
-  `start_research`; a collection → `collection_id`, discovered with
-  `list_collections`. Never a composed id.
+- a matter → the `matter_id` of a `find_matters` candidate of kind `matter`,
+  passed as `collection_id` on `start_research`; a collection →
+  `collection_id`, discovered with `list_collections`. Never a composed id.
+- A `find_matters` candidate of kind `matter_code` is a client-matter billing
+  code, not a matter. It files the conversation but connects no documents.
+  Never pass it as `collection_id`. With only a code, ask the user for the
+  matter or a collection.
 - uploads → `file_ids`, each confirmed `available` or `completed` with `get_file_status` first.
+  If `attach_document` returns only a `conversation_id` (the legacy path), there
+  are no `file_ids`: attach each file with the same `conversation_id`, then
+  continue that conversation.
 
 With neither, Clio has no corpus to draw rows from and answers as ordinary
 research over whatever is at hand. The table caps at 1000 rows on most accounts.
@@ -98,7 +105,8 @@ table with its cells excerpted so it stays scannable.
 **Do not answer off a table that is still filling.** `empty_cells` counts the cells
 with no answer yet across every row. While it is falling, the review is still
 running: wait and read again, with backoff from about 5 to 30 seconds, and after
-five reads ask the user whether to keep waiting. Stop when two reads agree — whatever is blank then is a
+five reads ask the user whether to keep waiting. The table has no per-row
+status, so stop only when two reads at least 30 seconds apart agree — whatever is blank then is a
 question those documents do not answer, which is a finding and not a gap — or when
 the user asks to see it as it stands. Say which of the two you are showing.
 
@@ -108,8 +116,10 @@ per document is the same loss as a paragraph — it answers about each contract 
 compares none of them. When the user asks about one document or one clause, quote
 that cell in full from `rows`. It is read-only and costs no turn, so it is
 also how you check a build before telling the user anything about it. It returns
-`truncated` when there are more rows than it returned; raise `max_rows` and say which
-range you actually have, because the first rows of a long table are not the review.
+`truncated` when there are more rows than it returned. You can read at most 200
+rows, and there is no offset. For a longer table, ask Clio in prose about the
+rest, or send the user to the table in Clio. Say which rows you read, because the
+first rows of a long table are not the review.
 
 Ask Clio in prose instead when the user wants the table *interpreted* — a summary,
 a memo, an answer across rows. That is a turn, and it is worth one; reading the cells
@@ -130,7 +140,10 @@ rows, restore rows dropped earlier, add files uploaded since.
 - A file has to be on the conversation before it can be a row. Once
   `get_file_status` says it is `available` or `completed`, attach it and ask for it in the same call:
   `continue_conversation(file_ids=[...], message="Add this file to the table.")`. A
-  message is always required.
+  message is always required. On the legacy path, where `attach_document` returns
+  only a `conversation_id`, attach the file with this conversation's
+  `conversation_id`, then call `continue_conversation` with the message and no
+  `file_ids`.
 - Stay with the table for the rest of the conversation. Reverting to per-document
   reading mid-thread abandons the rows already answered.
 - Do not invent or repeat internal identifiers — template ids, column keys, row ids —
