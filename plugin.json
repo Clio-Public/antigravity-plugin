@@ -1,0 +1,31 @@
+{
+  "name": "clio",
+  "displayName": "Clio",
+  "description": "Research the law, search US court dockets, draft legal documents and review contracts with Clio, with citations back to the sources and your firm's data.",
+  "version": "1.0.0",
+  "logo": "./assets/logo.png",
+  "suggestedPrompts": [
+    "Advise me on this legal situation and explain my options, with supporting authorities.",
+    "Review this contract for legal risks to the customer and suggest changes.",
+    "Draft a legal memo with supporting authorities and export it as Word."
+  ],
+  "author": {
+    "name": "Themis Solutions Inc. (DBA Clio)",
+    "url": "https://www.clio.com"
+  },
+  "homepage": "https://www.clio.com",
+  "repository": "https://github.com/Clio-Public/antigravity-plugin",
+  "license": "LicenseRef-Clio-Plugin-License",
+  "keywords": [
+    "clio",
+    "vlex",
+    "legal",
+    "legal-research",
+    "legal-drafting",
+    "dockets",
+    "contract-review",
+    "document-review",
+    "tabular-review",
+    "citations"
+  ]
+}
