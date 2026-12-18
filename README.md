@@ -30,7 +30,9 @@ Antigravity keeps your session. Clio does not store a password or token in this 
 | `plugin.json` | The plugin manifest |
 | `mcp_config.json` | Connects to Clio's MCP server, `https://mcp.api.clio.com/mcp` |
 | `skills/` | Instructions that tell the agent when and how to use Clio's tools |
-| `assets/logo.png` | The Clio logo |
+| `assets/logo.png` | The Clio logo (not covered by the plugin license) |
+| `README.md` | This file |
+| `LICENSE` | The Clio Plugin License Agreement |
 
 This repository contains no application code and no credentials.
 

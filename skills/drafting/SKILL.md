@@ -42,9 +42,10 @@ A completed turn's `answer` may summarise the draft; the draft itself is in
   edit does not mix two drafts into one read.
 - Do not claim a complete review after reading only part of a document.
 - `show_documents` displays what was produced, as a card, where the host renders
-  cards. The authorities the draft rests on have their own card:
-  `show_cited_authorities`. A card is not a substitute for your reply: when the
-  host does not render cards, give the content or the export link in the reply.
+  cards. A card is not a substitute for your reply: when the host does not render
+  cards, give the content or the export link in the reply. When the user asks
+  which authorities the draft rests on, `show_cited_authorities` lists them as
+  text.
 
 The `citations` a document read returns are the authorities used **across the
 conversation**, not the ones in that document or that passage. Do not attach the
@@ -72,6 +73,8 @@ research answer or the whole conversation instead of a drafted document, use
 - Request only a format the document lists in `export_formats`; a drafted Word
   file exports as docx only.
 - `status="failed"` or an error: report the failure. Do not claim a file is ready.
+  Clio retries a failed render in the background, so offer to try the export
+  again in a few minutes.
 - No URL yet: the render may still be running. Relay `guidance` and the real
   status, call `export_document` again (each call starts a new render), and do not
   loop rapidly or label an interrupted export complete.

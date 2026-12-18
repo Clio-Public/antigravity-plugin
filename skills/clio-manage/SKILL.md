@@ -43,8 +43,9 @@ through verbatim rather than describing the matter.
 
 Also resolve that matter with `find_matters` and pass its `matter_id` to
 `start_research`, as the core **clio** skill describes. The conversation is then
-filed under the matter in Clio, and Clio's searches inside documents and notes
-default to that matter. Put any `candidates` to the user; never guess.
+filed under the matter in Clio. Filing does not always connect the matter's
+documents, so when the user wants them searched, also pass the same id as
+`collection_id`. Put any `candidates` to the user; never guess.
 
 Ask for a date window when one is implied — "what is due" almost always means this
 week or this month, and an unbounded task list is not an answer.

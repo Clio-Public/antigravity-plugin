@@ -35,7 +35,7 @@ call that starts the work:
 - a matter → its id from `find_matters`, passed as `collection_id` on
   `start_research`; a collection → `collection_id`, discovered with
   `list_collections`. Never a composed id.
-- uploads → `file_ids`, each confirmed `available` with `get_file_status` first.
+- uploads → `file_ids`, each confirmed `available` or `completed` with `get_file_status` first.
 
 With neither, Clio has no corpus to draw rows from and answers as ordinary
 research over whatever is at hand. The table caps at 1000 rows on most accounts.
@@ -128,7 +128,7 @@ rows, restore rows dropped earlier, add files uploaded since.
 - Rephrasing a question and replacing the column set are different requests. For a
   wholesale replacement say so, or the old columns stay alongside the new ones.
 - A file has to be on the conversation before it can be a row. Once
-  `get_file_status` says it is available, attach it and ask for it in the same call:
+  `get_file_status` says it is `available` or `completed`, attach it and ask for it in the same call:
   `continue_conversation(file_ids=[...], message="Add this file to the table.")`. A
   message is always required.
 - Stay with the table for the rest of the conversation. Reverting to per-document
