@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clio": {
+      "url": "https://mcp.api.clio.com/mcp",
+      "oauth": {}
+    }
+  }
+}
