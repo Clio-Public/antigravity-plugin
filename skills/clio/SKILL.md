@@ -86,7 +86,7 @@ Discover `list_approval_keys` only when pre-approvals are relevant; grant only t
 
 ## Files in
 
-Send a document with `attach_document`: read the bytes yourself, pass them base64-encoded, and always pass `size_bytes` — that is how a truncated argument is caught instead of uploading a corrupt fragment. There is no upload card.
+Send a document with `attach_document`: read the bytes yourself, pass them base64-encoded, and always pass `size_bytes` — that is how a truncated argument is caught instead of uploading a corrupt fragment. There is no upload card. A file attached in the chat comes to you without a path; find the saved original as described in [references/connection.md](references/connection.md#files-attached-in-chat) and attach that, rather than pasting its text.
 
 Then branch on the result, because the account decides which upload path is open. A `file_id` means the document stands alone: poll `get_file_status` until `available` or `completed` (stop on `error` and report it), then pass the id to `start_research(file_ids=[...])`. A `conversation_id` means the legacy path, where the document only exists *inside* that conversation: continue it with `continue_conversation` rather than starting a run. `guidance` states which happened.
 

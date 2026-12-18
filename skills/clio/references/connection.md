@@ -24,6 +24,18 @@ If the tool recommends polling, use `get_conversation_messages` with backoff fro
 
 Some hosts render Clio's cards inline and some do not. Every task works without them: attaching a document needs no card, approvals and clarifications are handled in chat (see [interruptions.md](interruptions.md)), and the drafting skill's document tools return the content directly. If cards do not render, do not claim the server lacks those tools.
 
+## Files attached in chat
+
+A file the user attaches in the chat reaches you only as page images and extracted text, with no path. Antigravity also saves the original file, so find it and send that with `attach_document` instead of pasting the text:
+
+1. List the newest saved attachments:
+   - Antigravity app: `find ~/.gemini/antigravity/brain -path '*/.user_uploaded/*' -type f -exec ls -t {} + | head -5`
+   - Antigravity CLI: `find ~/.gemini/antigravity-cli/brain -path '*/logs/media/*' -type f -exec ls -t {} + | head -5`
+2. Pick the file that is the user's attachment. It has the same file type, it is usually the newest, and its text matches what you see. These folders also hold files from other conversations, so if more than one file could match, or none does, ask the user for the file's path. Do not send a file you are not sure of.
+3. Read its size (`wc -c < FILE`) and its bytes (`base64 < FILE | tr -d '\n'`), then call `attach_document` with `size_bytes`, the base64 content and a filename with the right extension. Use the user's name for the file when you know it.
+
+If you cannot find or read the saved file, send the text of one short document in `question` and tell the user it went to Clio as text, not as a file. For several documents, a long document or a table review, ask the user for the file paths instead.
+
 ## Upload limits
 
 `attach_document` carries the bytes inside the tool call, so the host's own argument limit is the ceiling. For a larger file, the user uploads it in Clio and gives you the file ID; verify it with `get_file_status`. Do not invent a local-path upload tool.
