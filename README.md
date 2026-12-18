@@ -47,3 +47,7 @@ This repository contains no application code and no credentials.
 - Help: [help.clio.com](https://help.clio.com)
 - Privacy policy: [clio.com/privacy](https://www.clio.com/privacy/)
 - Terms of service: [vlex.com/terms](https://vlex.com/terms)
+
+## License
+
+This plugin is licensed under the Clio Plugin License Agreement (see [LICENSE](LICENSE)). Use of Clio services through this plugin requires a Clio account and is governed by your Clio terms of service.
