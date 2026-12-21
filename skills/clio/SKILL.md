@@ -39,7 +39,7 @@ More than one can apply. A doctrinal question paired with "and how have courts a
 
 1. Research the law first, with **clio-research**, and give the user that answer.
 2. Then ask the user whether to also search US court dockets for how courts handled it. Wait for the answer.
-3. If the user says yes, load **us-dockets** and send the docket question with `continue_conversation` on the same `conversation_id`. If the user says no, stop: tell them the answer covers the law only and the dockets were not searched.
+3. If the user says yes, load **us-dockets** and send the docket question with `continue_conversation` on the same `conversation_id`. If the research ran a workflow, start the docket question with a new `start_research` instead, because a workflow conversation stays on its workflow. If the user says no, stop: tell them the answer covers the law only and the dockets were not searched.
 
 Do not search the dockets before the user agrees, and do not leave the docket half out without asking.
 
