@@ -1,6 +1,6 @@
 ---
 name: drafting
-description: Have Clio write legal documents — memos, letters, clauses, agreements, motions — and then read, revise, or deliver them as Word or PDF. Covers what to put in the request so the draft is usable, retrieving the actual document rather than the prose summary of it, paging through long text, versions, and export links. Don't use for a research question that needs no document (clio-research), or for the same questions across many documents (tabular-review).
+description: Have Clio write legal documents — memos, letters, clauses, agreements, motions — and then read, revise, or deliver them as Word or PDF. Covers what to put in the request so the draft is usable, retrieving the actual document rather than the prose summary of it, paging through long text, versions, and export links. Don't use for coding, app testing or formatting without legal analysis.
 ---
 
 # Drafting with Clio

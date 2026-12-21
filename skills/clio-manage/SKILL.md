@@ -1,6 +1,6 @@
 ---
 name: clio-manage
-description: "Work with the firm's own records in Clio Manage — a matter's status, parties, notes and custom fields; documents and folders; tasks and what is due; the calendar; time entries, expenses and bills; logged calls and emails; and searching inside document and note bodies. Use it whenever the answer is in the firm's records rather than in the law, and for creating or updating those records. Clio Manage only. Don't use for Clio Grow leads or Clio Operate matters, which are different products, or for legal research (clio-research)."
+description: "Work with the firm's own records in Clio Manage — a matter's status, parties, notes and custom fields; documents and folders; tasks and what is due; the calendar; time entries, expenses and bills; logged calls and emails; and searching inside document and note bodies. Use it whenever the answer is in the firm's records rather than in the law, and for creating or updating those records. Clio Manage only: Grow leads and Operate matters are different products, and legal research belongs with clio-research. Don't use for coding, app testing or formatting without legal analysis."
 ---
 
 # Clio Manage

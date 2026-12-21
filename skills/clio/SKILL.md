@@ -35,13 +35,7 @@ Use the plugin's `clio` MCP server. Discover its tools when needed; their names 
 | The same questions answered across **many** documents — a collection, a matter's files or several uploads — as per-document findings | **tabular-review** |
 | **One** document of theirs read, reviewed or summarised | no extra skill — send it with `attach_document` and ask, per **Files in** below. Add **drafting** when the output is itself a document, or **clio-research** to check its citations |
 
-More than one can apply. A doctrinal question paired with "and how have courts actually handled it" needs clio-research *and* us-dockets, in two turns of the same conversation:
-
-1. Research the law first, with **clio-research**, and give the user that answer.
-2. Then ask the user whether to also search US court dockets for how courts handled it. Wait for the answer.
-3. If the user says yes, load **us-dockets** and send the docket question with `continue_conversation` on the same `conversation_id`. If the research ran a workflow, start the docket question with a new `start_research` instead, because a workflow conversation stays on its workflow. If the user says no, stop: tell them the answer covers the law only and the dockets were not searched.
-
-Do not search the dockets before the user agrees, and do not leave the docket half out without asking.
+More than one can apply — a doctrinal question paired with "and how have courts actually handled it" is clio-research *and* us-dockets. Load both rather than picking one.
 
 ## Lookup or reasoning
 
@@ -92,7 +86,9 @@ Discover `list_approval_keys` only when pre-approvals are relevant; grant only t
 
 ## Files in
 
-Send a document with `attach_document`: read the bytes yourself, pass them base64-encoded, and always pass `size_bytes` — that is how a truncated argument is caught instead of uploading a corrupt fragment. There is no upload card. A file attached in the chat comes to you without a path; ask the user for its path or Clio file ID as described in [references/connection.md](references/connection.md#sending-a-file), rather than pasting its text.
+Send a document with `attach_document`: pass its bytes base64-encoded, and always pass `size_bytes` — that is how a truncated argument is caught instead of uploading a corrupt fragment. There is no upload card.
+
+**Before you read any file, read [references/connection.md](references/connection.md#sending-a-file).** It gives the only commands to use: `test -f`, `wc -c` and `base64`, with the path in single quotes. Do not read the file with Python or any other program, and never type or copy the file's text into a command. Use only a path the user gave you: do not look for the file in folders. A file attached in the chat comes to you without a path; ask the user for its path or Clio file ID, rather than pasting its text.
 
 Then branch on the result, because the account decides which upload path is open. A `file_id` means the document stands alone: poll `get_file_status`, with backoff from about 5 to 30 seconds, until `available` or `completed` (stop on `error` and report it; after five checks ask the user whether to keep waiting), then pass the id to `start_research(file_ids=[...])`. A `conversation_id` means the legacy path, where the document only exists *inside* that conversation: continue it with `continue_conversation` rather than starting a run. `guidance` states which happened.
 
