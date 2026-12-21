@@ -34,7 +34,13 @@ With a path:
 1. Check its size: `wc -c < 'FILE'`. If it is over 100,000 bytes, stop: the file is too large to send this way (see [Upload limits](#upload-limits)).
 2. Read its bytes (`base64 < 'FILE' | tr -d '\n'`), then call `attach_document` with `size_bytes`, the base64 content and a filename with the right extension.
 
-Always put the path in single quotes. Double quotes still run `$(...)` and backticks. Refuse a path that contains a single quote: ask the user to rename the file or to give another path.
+Always put the path in single quotes. Double quotes still run `$(...)` and backticks. Before you quote the path, write it as the user means it:
+
+- Remove quotes that the user put around the path, and remove the backslash from an escaped character (`My\ File.pdf` becomes `My File.pdf`).
+- A path that starts with `~/`: write `"$HOME"/'rest/of/path'`. Only `$HOME` is outside the single quotes. For example, `~/Documents/nda.pdf` becomes `wc -c < "$HOME"/'Documents/nda.pdf'`.
+- A relative path is relative to the current folder. Keep it relative: `wc -c < 'contracts/nda.pdf'`.
+
+Never remove the single quotes from the part the user typed, and never put that part in double quotes. Refuse a path that contains a single quote: ask the user to rename the file or to give another path.
 
 If the user cannot give a path or a file ID, send the text of one short document in `question` and tell the user it went to Clio as text, not as a file. For several documents, a long document or a table review, ask the user for the file paths or file IDs.
 

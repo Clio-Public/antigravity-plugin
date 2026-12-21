@@ -1,6 +1,6 @@
 ---
 name: us-dockets
-description: Find what parties and courts actually did in US federal and state litigation — real cases matching a fact pattern, a judge's or opposing counsel's record, what a named complaint pleaded or an order held, motion practice in a specific court, and filings read with OCR. Use exemplar filings as a template to draft from. United States only. Don't use for non-US legal questions or for researching the law itself (clio-research).
+description: Find what parties and courts actually did in US federal and state litigation — real cases matching a fact pattern, a judge's or opposing counsel's record, what a named complaint pleaded or an order held, motion practice in a specific court, and filings read with OCR. Use exemplar filings as a template to draft from. United States only. Don't use for non-US legal questions or for researching the law itself (clio-research). When a question needs both, clio-research goes first and this skill runs only if the user agrees.
 ---
 
 # US court dockets
@@ -25,7 +25,8 @@ Docket work is about what parties and courts *actually did*, not what the law sa
 
 Pleading vocabulary **attached to a real named case** is docket work. The same words
 with no case or party named are legal research. A question that pairs a doctrinal
-standard with "have parties actually litigated this" is both — ask for both.
+standard with "have parties actually litigated this" is both: **clio** says how to run
+it. The law is researched first, and the docket search runs only if the user agrees.
 
 ## Phrase the question so it lands
 

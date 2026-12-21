@@ -35,7 +35,13 @@ Use the plugin's `clio` MCP server. Discover its tools when needed; their names 
 | The same questions answered across **many** documents — a collection, a matter's files or several uploads — as per-document findings | **tabular-review** |
 | **One** document of theirs read, reviewed or summarised | no extra skill — send it with `attach_document` and ask, per **Files in** below. Add **drafting** when the output is itself a document, or **clio-research** to check its citations |
 
-More than one can apply — a doctrinal question paired with "and how have courts actually handled it" is clio-research *and* us-dockets. Load both rather than picking one.
+More than one can apply. A doctrinal question paired with "and how have courts actually handled it" needs clio-research *and* us-dockets, in two turns of the same conversation:
+
+1. Research the law first, with **clio-research**, and give the user that answer.
+2. Then ask the user whether to also search US court dockets for how courts handled it. Wait for the answer.
+3. If the user says yes, load **us-dockets** and send the docket question with `continue_conversation` on the same `conversation_id`. If the user says no, stop: tell them the answer covers the law only and the dockets were not searched.
+
+Do not search the dockets before the user agrees, and do not leave the docket half out without asking.
 
 ## Lookup or reasoning
 
