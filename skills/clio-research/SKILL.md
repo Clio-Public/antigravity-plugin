@@ -1,6 +1,6 @@
 ---
 name: clio-research
-description: Search and read primary law in the vLex library, and get legal questions researched by Clio's agent — finding cases, statutes and commentary, reading a decision's text, checking whether an authority supports a proposition or a quotation is accurate, and checking the citations in a document the user supplies. Non-US work belongs here rather than with us-dockets.
+description: Search and read primary law in the vLex library, and get legal questions researched by Clio's agent — finding cases, statutes and commentary, reading a decision's text, checking whether an authority supports a proposition or a quotation is accurate, and checking the citations in a document the user supplies. Non-US work belongs here rather than with us-dockets. Don't use for coding, app testing or formatting without legal analysis.
 ---
 
 # Clio Research
