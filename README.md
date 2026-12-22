@@ -31,9 +31,12 @@ Antigravity keeps your session. Clio does not store a password or token in this 
 | `plugin.json` | The plugin manifest |
 | `mcp_config.json` | Connects to Clio's MCP server, `https://mcp.api.clio.com/mcp` |
 | `skills/` | Instructions that tell the agent when and how to use Clio's tools |
-| `assets/logo.png` | The Clio logo (not covered by the plugin license) |
+| `assets/logo.png` | The Clio logo (a Clio trademark; see [License, terms and trademarks](#license-terms-and-trademarks)) |
 | `README.md` | This file |
-| `LICENSE` | The Clio Plugin License Agreement |
+| `LICENSE` | The Apache License, Version 2.0 |
+| `NOTICE` | The copyright notice |
+| `CONTRIBUTING.md` | Contribution policy |
+| `SECURITY.md` | How to report a security issue |
 
 This repository contains no application code and no credentials.
 
@@ -49,8 +52,15 @@ This repository contains no application code and no credentials.
 
 - Help: [help.clio.com](https://help.clio.com)
 - Privacy policy: [clio.com/privacy](https://www.clio.com/privacy/)
-- Terms of service: [vlex.com/terms](https://vlex.com/terms)
+- Terms of service: [clio.com/tos](https://www.clio.com/tos)
+- Security issues: see [SECURITY.md](SECURITY.md)
 
-## License
+## License, terms and trademarks
 
-This plugin is licensed under the Clio Plugin License Agreement (see [LICENSE](LICENSE)). Use of Clio services through this plugin requires a Clio account and is governed by your Clio terms of service.
+**License.** The files in this repository are licensed under the Apache License, Version 2.0 (the “Apache License”) (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The Apache License applies solely to the Antigravity plugin configuration and instruction files in this repository.
+
+**Clio services.** The hosted Clio service, APIs and underlying platform remain commercial and proprietary. Using them through this plugin may require a Clio account and a subscription for Clio’s services. Such uses through this plugin, and any Clio services, are governed by the Clio terms of service that apply to your account and region. See [clio.com/tos](https://www.clio.com/tos).
+
+**Trademarks and reserved rights.** "Clio", the Clio logo and related names and logos are trademarks of Themis Solutions Inc. dba Clio, its affiliates, or applicable licensors (together, “Clio Parties”). Other names and logos may be trademarks of their respective owners. The Apache License does not grant permission to use any of the foregoing, except as needed to describe the origin of this plugin. Except for the rights granted under the Apache License for the files in this repository, the Clio Parties retain all right, title and interest in and to their respective intellectual property, including services, APIs, platform, content, names, logos and trademarks. No other license is granted, by implication, estoppel or otherwise.
+
+**Contributions.** This repository does not accept outside contributions.

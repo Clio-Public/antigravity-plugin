@@ -15,7 +15,7 @@
   },
   "homepage": "https://www.clio.com",
   "repository": "https://github.com/Clio-Public/antigravity-plugin",
-  "license": "LicenseRef-Clio-Plugin-License",
+  "license": "Apache-2.0",
   "keywords": [
     "clio",
     "vlex",
