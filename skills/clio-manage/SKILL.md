@@ -46,7 +46,8 @@ Also resolve that matter with `find_matters` and pass its `matter_id` to
 filed under the matter in Clio. Filing does not always connect the matter's
 documents, so when the user wants them searched, also pass the `matter_id` as
 `collection_id`. Never pass a `matter_code` as `collection_id`: it is a billing
-code that connects no documents. Put any `candidates` to the user; never guess.
+code that connects no documents. With only a code, ask the user for the matter or a
+collection. Put any `candidates` to the user; never guess.
 
 Ask for a date window when one is implied — "what is due" almost always means this
 week or this month, and an unbounded task list is not an answer.
