@@ -39,7 +39,9 @@ call that starts the work:
   code, not a matter. It files the conversation but connects no documents.
   Never pass it as `collection_id`. With only a code, ask the user for the
   matter or a collection.
-- uploads → `file_ids`, each confirmed `available` or `completed` with `get_file_status` first.
+- uploads → send the user's files as **Files in** in the **clio** skill describes,
+  with one confirmation that lists every file. Then pass `file_ids`, each
+  confirmed `available` or `completed` with `get_file_status` first.
   If `attach_document` returns only a `conversation_id` (the legacy path), there
   are no `file_ids`: attach each file with the same `conversation_id`, then
   continue that conversation.
@@ -141,7 +143,8 @@ rows, restore rows dropped earlier, add files uploaded since.
   `get_file_status` says it is `available` or `completed`, attach it and ask for it in the same call:
   `continue_conversation(file_ids=[...], message="Add this file to the table.")`. A
   message is always required. On the legacy path, where `attach_document` returns
-  only a `conversation_id`, attach the file with this conversation's
+  only a `conversation_id`, attach the file (after the user confirms, as **Files in**
+  in the **clio** skill says) with this conversation's
   `conversation_id`, then call `continue_conversation` with the message and no
   `file_ids`.
 - Stay with the table for the rest of the conversation. Reverting to per-document

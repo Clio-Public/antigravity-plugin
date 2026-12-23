@@ -134,7 +134,8 @@ for a new one. `export_document` takes no `run_id`.
 
 ## Citations in a document the user supplies
 
-Attach the document as **clio** describes under **Files in**, then ask the agent
+Attach the document as **clio** describes under **Files in**, including asking the
+user first, then ask the agent
 to check its citations. Which call asks depends on what `attach_document` returned:
 
 - a `conversation_id` → `continue_conversation` on that conversation. The document
