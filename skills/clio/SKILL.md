@@ -22,6 +22,8 @@ Route by intent, not legal keywords. Developing or testing Clio, fixing a citati
 
 Use the plugin's `clio` MCP server. Discover its tools when needed; their names may have a host namespace prefix. Do not describe an answer as Clio's work unless a Clio tool returned it. For an unavailable connection or upload failure, read [connection.md](references/connection.md) and report the specific blocker instead of silently substituting another service.
 
+**A local file in a legal request.** When a legal request names a file on this computer, read [connection.md](references/connection.md#sending-a-file) before you touch the file. Do not open, read or list the file with any tool first: not the host's own file reader (such as `read_file`), and not `cat`, `ls` or Python. The checks in connection.md and the user's confirmation come first, and `base64` is the only way to read the file's contents.
+
 ## Which skill
 
 | The user wants | Skill |
@@ -97,7 +99,7 @@ Send a document with `attach_document`: pass its bytes base64-encoded, and alway
 - A whole document's text needs the confirmation, whether the user pasted it, attached the file in the chat or gave a path. A short passage the user quotes in their message, such as a clause or the facts, is part of their question.
 - A file that is already in Clio, given by its Clio file ID, needs no confirmation.
 
-**Before you read any file, read [references/connection.md](references/connection.md#sending-a-file).** It gives the only commands to use: `test`, `realpath`, `wc -c` and `base64`, with the path in single quotes. Do not read the file with Python or any other program, and never type or copy the file's text into a command. Use only a path the user gave you: do not look for the file in folders. A file attached in the chat comes to you without a path; ask the user for its path or Clio file ID, rather than pasting its text.
+**Before you read any file, read [references/connection.md](references/connection.md#sending-a-file).** It gives the only commands to use: `test`, `realpath`, `wc -c` and `base64`, with the path in single quotes. Do not read the file with the host's own file reader (such as `read_file`), with Python or with any other program, and never type or copy the file's text into a command. Use only a path the user gave you: do not look for the file in folders. A file attached in the chat comes to you without a path; ask the user for its path or Clio file ID, rather than pasting its text.
 
 Then branch on the result, because the account decides which upload path is open. A `file_id` means the document stands alone: poll `get_file_status`, with backoff from about 5 to 30 seconds, until `available` or `completed` (stop on `error` and report it; after five checks ask the user whether to keep waiting), then pass the id to `start_research(file_ids=[...])`. A `conversation_id` means the legacy path, where the document only exists *inside* that conversation: continue it with `continue_conversation` rather than starting a run. `guidance` states which happened.
 

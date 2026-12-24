@@ -40,7 +40,7 @@ With a path:
 3. Unless the user already explicitly asked you to send this file to Clio, ask them to confirm, as **Ask before you send** says. For several files, do steps 1 and 2 for each, then ask once for all of them.
 4. Read its bytes (`base64 < 'FILE' | tr -d '\n'`), then call `attach_document` with `size_bytes`, the base64 content and the file name from the path as the filename.
 
-Use only the commands in these steps to read the file. Do not read it with another program, such as Python, and never type or copy the file's text into a command yourself. `size_bytes` must be the size of the file on disk, so that Clio can detect a damaged upload.
+Use only the commands in these steps to read the file. Do not open, read or list it with anything else before or after these steps: not the host's own file reader (such as `read_file`), not `cat` or `ls`, and not another program, such as Python. Never type or copy the file's text into a command yourself. `size_bytes` must be the size of the file on disk, so that Clio can detect a damaged upload.
 
 These commands need a POSIX shell, such as the shell on macOS or Linux, or Git Bash on Windows. If only PowerShell or the Windows command prompt is available, do not send the file with other commands: ask the user for its Clio file ID.
 
